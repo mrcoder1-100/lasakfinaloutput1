@@ -1,0 +1,162 @@
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { X } from 'lucide-react';
+
+export const TriFoldModal = ({ course, onClose }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setIsOpen(true), 50);
+    return () => clearTimeout(t);
+  }, []);
+
+  const handleClose = () => {
+    setIsOpen(false);
+    setTimeout(onClose, 600);
+  };
+
+  const col1 = course.phases[0].items;
+  const col2 = course.phases[1].items;
+  const col3 = course.phases[2].items;
+  const titles = [course.phases[0].title, course.phases[1].title, course.phases[2].title];
+
+  return (
+    <div style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', perspective: 2500 }}>
+      {/* Dimmed Backdrop */}
+      <motion.div 
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(2, 80, 139, 0.6)', backdropFilter: 'blur(8px)' }}
+        onClick={handleClose}
+      />
+      
+      {/* Floating Close Button */}
+      <motion.button
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.8 }}
+        transition={{ delay: 0.3 }}
+        onClick={handleClose}
+        style={{
+          position: 'fixed',
+          top: '2rem',
+          right: '2rem',
+          zIndex: 1050,
+          background: 'rgba(2, 80, 139, 0.8)',
+          border: '1px solid rgba(30, 179, 229, 0.5)',
+          color: '#1eb3e5',
+          width: '50px',
+          height: '50px',
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          boxShadow: '0 4px 15px rgba(0,0,0,0.3)'
+        }}
+        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(30, 179, 229, 0.2)'}
+        onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(2, 80, 139, 0.8)'}
+      >
+        <X size={24} />
+      </motion.button>
+
+      {/* 3D Container */}
+      <motion.div
+        layoutId={`card-wrapper-${course.name}`}
+        className="blueprint-modal-wrapper"
+        style={{ width: '340px', height: '500px', zIndex: 1010, position: 'relative', transformStyle: 'preserve-3d' }}
+      >
+        <motion.div
+          animate={{ rotateY: isOpen ? -180 : 0, z: isOpen ? 100 : 0 }}
+          transition={{ type: "spring", stiffness: 30, damping: 20, mass: 1.8 }}
+          style={{ width: '100%', height: '100%', transformStyle: 'preserve-3d', position: 'relative' }}
+        >
+          {/* Front Cover */}
+          <div className="glass-card" style={{ backfaceVisibility: 'hidden', position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
+              <div className="course-icon">{course.icon}</div>
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                {(course.name === "SOLIDWORKS" || course.name === "CREO") && (
+                  <div className="course-duration" style={{ background: 'var(--accent-secondary)', color: '#fff', padding: '0.4rem 1rem', borderRadius: '30px', fontWeight: '700', fontSize: '0.85rem' }}>
+                    Certified Center
+                  </div>
+                )}
+                <div className="course-duration" style={{ background: 'var(--accent-red)', color: '#fff', padding: '0.4rem 1rem', borderRadius: '30px', fontWeight: '700', fontSize: '0.85rem' }}>
+                  {course.duration}
+                </div>
+              </div>
+            </div>
+            <h3 className="course-title">{course.name}</h3>
+            <p style={{ flex: 1 }}>{course.objective}</p>
+          </div>
+
+          {/* Blueprint Assembly (Back Face) */}
+          <div style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', position: 'absolute', inset: 0, transformStyle: 'preserve-3d' }}>
+            
+            {/* Center Panel (Part 2) */}
+            <div className="blueprint-panel" style={{ position: 'absolute', inset: 0, transform: 'translateZ(0px)', display: 'flex', flexDirection: 'column' }}>
+               <h4 className="blueprint-title" style={{ textAlign: 'center' }}>{titles[1]}</h4>
+               <ul className="blueprint-list">
+                 {col2.map((item, i) => <li key={i}>{item}</li>)}
+               </ul>
+               <div className="blueprint-title-block">
+                 DWG NO: LSK-26-01<br/>
+                 SCALE: 1:1<br/>
+                 STATUS: APPROVED
+               </div>
+            </div>
+
+            {/* Left Flap (Part 1) */}
+            <motion.div
+              animate={{ rotateY: isOpen ? -15 : -179 }}
+              transition={{ type: "spring", stiffness: 35, damping: 22, mass: 1.6, delay: 0.2 }}
+              className="blueprint-panel"
+              style={{ 
+                position: 'absolute', top: 0, bottom: 0, right: '100%', width: '100%', 
+                transformOrigin: 'right center', transform: 'translateZ(1px)',
+                display: 'flex', flexDirection: 'column', backfaceVisibility: 'hidden'
+              }}
+            >
+               <div className="left-flap-crease"></div>
+               {/* Shadow Overlay for folding effect */}
+               <motion.div 
+                 animate={{ opacity: isOpen ? 0.2 : 0.8 }}
+                 style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(0,0,0,0.5), transparent)', pointerEvents: 'none', zIndex: 10 }}
+               />
+               <div style={{ position: 'relative', zIndex: 5, flex: 1, display: 'flex', flexDirection: 'column' }}>
+                 <h4 className="blueprint-title" style={{ color: '#fff', fontSize: '1.2rem' }}>{titles[0]}</h4>
+                 <ul className="blueprint-list">
+                   {col1.map((item, i) => <li key={i}>{item}</li>)}
+                 </ul>
+               </div>
+            </motion.div>
+
+            {/* Right Flap (Part 3) */}
+            <motion.div
+              animate={{ rotateY: isOpen ? 15 : 179 }}
+              transition={{ type: "spring", stiffness: 35, damping: 22, mass: 1.6, delay: 0.3 }}
+              className="blueprint-panel"
+              style={{ 
+                position: 'absolute', top: 0, bottom: 0, left: '100%', width: '100%', 
+                transformOrigin: 'left center', transform: 'translateZ(2px)',
+                display: 'flex', flexDirection: 'column', backfaceVisibility: 'hidden'
+              }}
+            >
+               <div className="right-flap-crease"></div>
+               {/* Shadow Overlay for folding effect */}
+               <motion.div 
+                 animate={{ opacity: isOpen ? 0.2 : 0.8 }}
+                 style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, rgba(0,0,0,0.5), transparent)', pointerEvents: 'none', zIndex: 10 }}
+               />
+               <div style={{ position: 'relative', zIndex: 5, flex: 1, display: 'flex', flexDirection: 'column' }}>
+                 <h4 className="blueprint-title" style={{ textAlign: 'right' }}>{titles[2]}</h4>
+                 <ul className="blueprint-list">
+                   {col3.map((item, i) => <li key={i}>{item}</li>)}
+                 </ul>
+               </div>
+            </motion.div>
+          </div>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+};

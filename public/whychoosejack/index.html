@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><bold>Training Gallery</bold></title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Bebas+Neue&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+    --steel: #64748b;
+    --arc-blue: #0066cc;
+    --arc-cyan: #00a8e8;
+    --molten: #ff8c00;
+    --iron-dark: #ffffff;
+    --iron-mid: #f8fafc;
+    --iron-surface: #ffffff;
+}
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #ffffff;
+            color: #1e293b;
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── PARTICLES ── */
+        #particles-js {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0,168,232,0.06), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(0,102,204,0.05), transparent 35%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+        /* ── HUD GRID OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+        linear-gradient(rgba(0,102,204,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,102,204,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ── SCANNING LINE ── */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(6,182,212,0.6), transparent);
+            z-index: 2;
+            animation: scanLine 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scanLine {
+            0%   { top: -2px; opacity: 1; }
+            90%  { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* ── SECTION WRAPPER ── */
+        .info-section {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            max-width: 1240px;
+            margin: 60px auto;
+            padding: 0 28px;
+        }
+
+        @media (max-width: 768px) {
+            .info-section { grid-template-columns: 1fr; }
+        }
+
+        /* ── CORNER BRACKET MIXIN ── */
+        .box {
+            position: relative;
+            padding: 36px 34px 32px;
+            background:
+                linear-gradient(145deg, rgba(30,42,58,0.9), rgba(10,15,26,0.85));
+            border: 1px solid rgba(59,130,246,0.18);
+            border-radius: 6px;
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            box-shadow:
+                0 4px 6px rgba(0,0,0,0.4),
+                0 20px 60px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.04),
+                0 0 0 1px rgba(6,182,212,0.05);
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition:
+                transform 0.5s cubic-bezier(0.22,1,0.36,1),
+                box-shadow 0.5s ease,
+                border-color 0.4s ease;
+        }
+
+        /* Corner bracket decorations */
+        .box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 6px;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                rgba(59,130,246,0.04) 40%,
+                rgba(6,182,212,0.06) 60%,
+                transparent 100%
+            );
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Corner TL */
+        .box .corner-tl,
+        .box .corner-tr,
+        .box .corner-bl,
+        .box .corner-br {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-color: var(--arc-cyan);
+            border-style: solid;
+            z-index: 3;
+        }
+        .box .corner-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+        .box .corner-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+        .box .corner-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+        .box .corner-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+        /* Shining shimmer */
+        .box .shimmer {
+            position: absolute;
+            top: -200%;
+            left: -150%;
+            width: 300%;
+            height: 300%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255,255,255,0.04),
+                transparent
+            );
+            transform: rotate(25deg);
+            animation: boxShine 7s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes boxShine {
+            0%   { transform: translateX(-100%) rotate(25deg); }
+            100% { transform: translateX(100%) rotate(25deg); }
+        }
+
+        .box:hover {
+            border-color: rgba(6,182,212,0.45);
+            box-shadow:
+                0 25px 70px rgba(0,0,0,0.6),
+                0 0 40px rgba(6,182,212,0.12),
+                0 0 1px rgba(6,182,212,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+        }
+
+        /* ── HEADING ── */
+        .heading {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            letter-spacing: 4px;
+            margin-bottom: 28px;
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            background: linear-gradient(90deg, #0055bb, #00aaff, #00e5ff, #0055bb);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 5s linear infinite;
+            z-index: 2;
+        }
+
+        /* Decorative line under heading */
+        .heading::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, var(--arc-cyan), transparent);
+        }
+
+        @keyframes gradientMove {
+            0%   { background-position: 0%; }
+            100% { background-position: 300%; }
+        }
+
+        /* ── POINTS ── */
+        .point {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 17px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin: 10px 0;
+            color: #cbd5e1;
+            opacity: 0;
+            transform: translateX(-20px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+            text-decoration: none;
+        }
+
+        .point::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--arc-cyan);
+            box-shadow: 0 0 8px var(--arc-cyan);
+            flex-shrink: 0;
+        }
+
+        .point:hover {
+            color: #e2e8f0;
+            transform: translateX(4px) !important;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .point .tag {
+            margin-left: auto;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: rgba(6,182,212,0.6);
+            letter-spacing: 1px;
+        }
+
+        /* ── STATUS BAR ── */
+        .status-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 22px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: rgba(100,200,150,0.8);
+            letter-spacing: 2px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 8px #22c55e; }
+            50%       { opacity: 0.4; box-shadow: 0 0 3px #22c55e; }
+        }
+
+        /* ── GALLERY ── */
+        .gallery-wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 1240px;
+            margin: 0 auto 40px;
+            padding: 0 28px;
+        }
+
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: rgba(6,182,212,0.7);
+        }
+
+        .gallery-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(6,182,212,0.4), transparent);
+        }
+
+        .gallery-count {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: rgba(100,150,200,0.5);
+        }
+
+        .gallery {
+            display: flex;
+            gap: 10px;
+            height: 420px;
+            width: 100%;
+        }
+
+        @media (max-width: 640px) {
+            .gallery {
+                height: 280px;
+                gap: 6px;
+            }
+        }
+
+        .panel {
+            position: relative;
+            flex: 0.6;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(59,130,246,0.15);
+            transition:
+                flex 1.6s cubic-bezier(.22,1,.36,1),
+                transform 0.5s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+        .panel.active {
+            flex: 2.5;
+            border-color: rgba(6,182,212,0.4);
+            box-shadow: 0 0 30px rgba(6,182,212,0.15);
+        }
+
+        .panel:not(.active):hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: rgba(59,130,246,0.35);
+        }
+
+        .panel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.8s ease, filter 0.5s ease;
+            filter: brightness(0.7) saturate(0.8);
+        }
+
+        .panel.active img {
+            filter: brightness(0.85) saturate(1);
+        }
+
+        .panel:hover img {
+            filter: brightness(0.85) saturate(1.1);
+        }
+
+        /* Panel overlay gradient */
+        .panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(5,12,25,0.9) 0%,
+                rgba(5,12,25,0.3) 40%,
+                transparent 70%
+            );
+            z-index: 1;
+            transition: opacity 0.4s;
+        }
+
+        /* Panel HUD overlay */
+        .panel::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(6,182,212,0.08) 0%, transparent 50%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .panel.active::after { opacity: 1; }
+
+        /* Corner brackets on panels */
+        .panel .p-corner {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: rgba(6,182,212,0.7);
+            border-style: solid;
+            z-index: 3;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .panel.active .p-corner { opacity: 1; }
+        .panel .p-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+        .panel .p-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+        .panel .p-corner.bl { bottom: 48px; left: 10px; border-width: 0 0 2px 2px; }
+        .panel .p-corner.br { bottom: 48px; right: 10px; border-width: 0 2px 2px 0; }
+
+        .panel-id {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: rgba(6,182,212,0.8);
+            letter-spacing: 2px;
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 0.4s 0.2s;
+        }
+
+        .panel.active .panel-id { opacity: 1; }
+
+        .panel h3 {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            color: white;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            letter-spacing: 3px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.5s;
+            z-index: 4;
+        }
+
+        .panel.active h3 {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+
+        .panel-line {
+            position: absolute;
+            bottom: 42px;
+            left: 16px;
+            width: 0;
+            height: 1px;
+            background: var(--arc-cyan);
+            z-index: 4;
+            transition: width 0.5s 0.25s ease;
+        }
+
+        .panel.active .panel-line { width: calc(100% - 32px); }
+
+        /* ── 3D FLOATING BADGE ── */
+        .badge-3d {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(6,182,212,0.12);
+            border: 1px solid rgba(6,182,212,0.35);
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: var(--arc-cyan);
+            letter-spacing: 2px;
+            z-index: 4;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.4s 0.35s, transform 0.4s 0.35s;
+        }
+
+        .panel.active .badge-3d {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .heading { font-size: 28px; letter-spacing: 3px; }
+            .point { font-size: 15px; }
+            .gallery { height: 320px; }
+        }
+
+        @media (max-width: 480px) {
+            .info-section { padding: 0 16px; }
+            .gallery-wrapper { padding: 0 16px; }
+            .gallery { height: 240px; gap: 4px; }
+            .panel h3 { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <!-- ── INFO SECTION ── -->
+    <section class="info-section">
+
+        <div class="box">
+            <!-- Corner brackets -->
+            <span class="corner-tl"></span>
+            <span class="corner-tr"></span>
+            <span class="corner-bl"></span>
+            <span class="corner-br"></span>
+            <div class="shimmer"></div>
+
+            <div class="status-bar">
+                <div class="status-dot"></div>
+                <span class="status-text">SYSTEM // ACTIVE</span>
+            </div>
+
+            <h2 class="heading">WHY CHOOSE US?</h2>
+
+            <div class="point">Affordable Fee <span class="tag">FIN-01</span></div>
+            <div class="point">ISO Certified Course <span class="tag">CERT-02</span></div>
+            <div class="point">Flexible Timing <span class="tag">SCH-03</span></div>
+            <div class="point">Practical Industrial Project Experience <span class="tag">EXP-04</span></div>
+            <div class="point">100% Placement Assistance &amp; Guidance <span class="tag">PLC-05</span></div>
+            <div class="point">Soft Skill Training <span class="tag">SKL-06</span></div>
+            <div class="point">Flexible Classroom &amp; Online Training <span class="tag">MOD-07</span></div>
+            <div class="point">Class Duration <span class="tag">DUR-08</span></div>
+            <div class="point">Value Added Service <span class="tag">VAS-09</span></div>
+            <div class="point">Certification as per Program <span class="tag">CRT-10</span></div>
+            <div class="point">Placement Range <span class="tag">RNG-11</span></div>
+        </div>
+
+        <div class="box">
+            <span class="corner-tl"></span>
+            <span class="corner-tr"></span>
+            <span class="corner-bl"></span>
+            <span class="corner-br"></span>
+            <div class="shimmer"></div>
+
+            <div class="status-bar">
+                <div class="status-dot"></div>
+                <span class="status-text">PROJECTS // LOADED</span>
+            </div>
+
+            <h2 class="heading">PROJECTS WE HANDLED</h2>
+
+            <a href="https://lasak.in/blogs/sensor-valve-design" target="_blank" class="point">Reverse Engineering Project <span class="tag">REV-01</span></a>
+            <a href="https://lasak.in/blogs/dynamic-reducer" target="_blank" class="point">Retro Fitting Projects <span class="tag">RFT-02</span></a>
+            <a href="https://lasak.in/blogs/cng-plant-design" target="_blank" class="point">New Development Projects <span class="tag">DEV-03</span></a>
+            <div class="point">E-Vehicle Projects <span class="tag">EV-04</span></div>
+            <a href="https://lasak.in/blogs?category=mechanical&subcategory=patent-drawing" target="_blank" class="point">Patent Projects <span class="tag">PAT-05</span></a>
+            <div class="point">Analyzing Projects <span class="tag">ANL-06</span></div>
+        </div>
+
+    </section>
+
+    <!-- ── GALLERY SECTION ── -->
+    <div class="gallery-wrapper">
+        <div class="gallery-header">
+            <span class="gallery-title">TRAINING GALLERY</span>
+            <div class="gallery-line"></div>
+            <span class="gallery-count">05 MODULES</span>
+        </div>
+
+        <section class="gallery">
+
+            <div class="panel active">
+                <div class="p-corner tl"></div>
+                <div class="p-corner tr"></div>
+                <div class="p-corner bl"></div>
+                <div class="p-corner br"></div>
+                <div class="panel-id">MOD-001</div>
+                <div class="badge-3d">FEATURED</div>
+                <div class="panel-line"></div>
+                <div class="light-sweep"></div>
+                <img src="images/worker.jpg" alt="Industrial Training">
+                <h3>Industrial Training</h3>
+            </div>
+
+            <div class="panel">
+                <div class="p-corner tl"></div>
+                <div class="p-corner tr"></div>
+                <div class="p-corner bl"></div>
+                <div class="p-corner br"></div>
+                <div class="panel-id">MOD-002</div>
+                <div class="badge-3d">ACTIVE</div>
+                <div class="panel-line"></div>
+                <div class="light-sweep"></div>
+                <img src="images/cad.jpg" alt="CAD Design">
+                <h3>CAD Design</h3>
+            </div>
+
+            <div class="panel">
+                <div class="p-corner tl"></div>
+                <div class="p-corner tr"></div>
+                <div class="p-corner bl"></div>
+                <div class="p-corner br"></div>
+                <div class="panel-id">MOD-003</div>
+                <div class="badge-3d">ACTIVE</div>
+                <div class="panel-line"></div>
+                <div class="light-sweep"></div>
+                <img src="images/jcb.jpg" alt="Heavy Equipment">
+                <h3>Heavy Equipment</h3>
+            </div>
+
+            <div class="panel">
+                <div class="p-corner tl"></div>
+                <div class="p-corner tr"></div>
+                <div class="p-corner bl"></div>
+                <div class="p-corner br"></div>
+                <div class="panel-id">MOD-004</div>
+                <div class="badge-3d">ACTIVE</div>
+                <div class="panel-line"></div>
+                <div class="light-sweep"></div>
+                <img src="images/machine1.jpg" alt="Manufacturing">
+                <h3>Manufacturing</h3>
+            </div>
+
+            <div class="panel">
+                <div class="p-corner tl"></div>
+                <div class="p-corner tr"></div>
+                <div class="p-corner bl"></div>
+                <div class="p-corner br"></div>
+                <div class="panel-id">MOD-005</div>
+                <div class="badge-3d">ACTIVE</div>
+                <div class="panel-line"></div>
+                <div class="light-sweep"></div>
+                <img src="images/machine2.jpg" alt="Engineering Analysis">
+                <h3>Engineering Analysis</h3>
+            </div>
+
+        </section>
+        <div id="gallery-progress"><div id="gallery-progress-bar"></div></div>
+    </div>
+
+    <!-- ── CURSOR TRAIL ── -->
+    <canvas id="cursor-trail" style="position:fixed;inset:0;pointer-events:none;z-index:9999;"></canvas>
+
+    <!-- ── EXTRA ANIMATIONS CSS ── -->
+    <style>
+        /* Card entry animation */
+        .box { animation: cardEntry 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+        .box:nth-child(1) { animation-delay: 0.1s; }
+        .box:nth-child(2) { animation-delay: 0.3s; }
+        @keyframes cardEntry {
+            from { opacity:0; transform: perspective(800px) rotateX(15deg) translateY(40px); }
+            to   { opacity:1; transform: perspective(800px) rotateX(0) translateY(0); }
+        }
+
+        /* Neon border pulse */
+        @keyframes borderPulse {
+            0%,100% { box-shadow: 0 4px 6px rgba(0,0,0,.4),0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(6,182,212,.05); }
+            50%      { box-shadow: 0 4px 6px rgba(0,0,0,.4),0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04),0 0 14px rgba(6,182,212,.22),0 0 0 1px rgba(6,182,212,.3); }
+        }
+        .box { animation: cardEntry 0.8s cubic-bezier(0.22,1,0.36,1) both, borderPulse 3s ease-in-out 1s infinite; }
+
+        /* Corner bracket expand on hover */
+        .box:hover .corner-tl { transform: translate(-3px,-3px); }
+        .box:hover .corner-tr { transform: translate(3px,-3px); }
+        .box:hover .corner-bl { transform: translate(-3px,3px); }
+        .box:hover .corner-br { transform: translate(3px,3px); }
+        .box .corner-tl, .box .corner-tr, .box .corner-bl, .box .corner-br {
+            transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+        }
+
+        /* Point hover highlight bar */
+        .point { border-radius: 4px; transition: background 0.2s, color 0.2s, transform 0.2s; padding: 3px 8px; margin: 8px 0; }
+        .point:hover { background: rgba(6,182,212,0.08); color:#e2e8f0; }
+
+        /* Heading glitch on hover */
+        .heading.glitch {
+            animation: gradientMove 5s linear infinite, glitch 0.3s steps(2) forwards;
+        }
+        @keyframes glitch {
+            0%  { text-shadow: 2px 0 #f00, -2px 0 #0ff; }
+            25% { text-shadow: -2px 0 #f00, 2px 0 #0ff; letter-spacing:6px; }
+            50% { text-shadow: 2px 2px #f00, -2px -2px #0ff; }
+            75% { text-shadow: -2px 0 #f00, 2px 0 #0ff; letter-spacing:4px; }
+            100%{ text-shadow: none; }
+        }
+
+        /* Panel click zoom burst */
+        .panel { transform-origin: center; }
+        .panel.zoom-burst { animation: zoomBurst 0.35s cubic-bezier(0.22,1,0.36,1); }
+        @keyframes zoomBurst {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.035); }
+            100% { transform: scale(1); }
+        }
+
+        /* Light sweep on active panel */
+        .panel .light-sweep {
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0;
+        }
+        .panel.sweep-active .light-sweep {
+            animation: lightSweep 0.6s ease forwards;
+        }
+        @keyframes lightSweep {
+            from { left:-100%; opacity:1; }
+            to   { left:150%; opacity:1; }
+        }
+
+        /* Blueprint grid pulse */
+        @keyframes gridPulse {
+            0%,100% { opacity:0.6; }
+            50%      { opacity:1; }
+        }
+        body::before { animation: gridPulse 4s ease-in-out infinite; }
+
+        /* Heading ripple on click */
+        .ripple-ring {
+            position:absolute;
+            border-radius:50%;
+            border:2px solid rgba(6,182,212,0.7);
+            pointer-events:none;
+            z-index:20;
+            transform:translate(-50%,-50%) scale(0);
+            animation: rippleOut 0.7s ease-out forwards;
+        }
+        @keyframes rippleOut {
+            to { transform:translate(-50%,-50%) scale(3.5); opacity:0; }
+        }
+
+        /* Auto-rotate progress bar */
+        #gallery-progress {
+            height: 2px;
+            background: rgba(6,182,212,0.15);
+            margin-top: 12px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        #gallery-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--arc-blue), var(--arc-cyan));
+            border-radius: 2px;
+            transition: width linear;
+        }
+    </style>
+
+    <!-- ── SCRIPTS ── -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        /* ── PARTICLES ── */
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 70 },
+                color: { value: ["#3b82f6","#06b6d4"] },
+                shape: { type: "circle" },
+                opacity: { value: 0.4, random: true, anim: { enable: true, speed: 0.5, opacity_min: 0.1 } },
+                size: { value: 2.5, random: true },
+                line_linked: { enable: true, distance: 140, color: "#3b82f6", opacity: 0.18, width: 1 },
+                move: { enable: true, speed: 1.2, random: true }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" }
+                },
+                modes: {
+                    grab: { distance: 160, line_linked: { opacity: 0.5 } },
+                    push: { particles_nb: 3 }
+                }
+            },
+            retina_detect: true
+        });
+
+        /* ── POINT STAGGER ANIMATION ── */
+        document.querySelectorAll(".point").forEach((point, index) => {
+            setTimeout(() => {
+                point.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+                point.style.opacity = "1";
+                point.style.transform = "translateX(0)";
+            }, 200 + index * 120);
+        });
+
+        /* ── HEADING SCRAMBLE ── */
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@!";
+        document.querySelectorAll(".heading").forEach(element => {
+            const originalText = element.innerText;
+            element.addEventListener("mouseenter", () => {
+                let iteration = 0;
+                clearInterval(element.interval);
+                element.interval = setInterval(() => {
+                    element.innerText = originalText.split("").map((letter, index) => {
+                        if (letter === " ") return " ";
+                        if (index < iteration) return originalText[index];
+                        return letters[Math.floor(Math.random() * letters.length)];
+                    }).join("");
+                    if (iteration >= originalText.length) clearInterval(element.interval);
+                    iteration += 0.5;
+                }, 28);
+            });
+            element.addEventListener("mouseleave", () => {
+                clearInterval(element.interval);
+                element.innerText = originalText;
+            });
+        });
+
+        /* ── GALLERY CLICK ── */
+        const panels = document.querySelectorAll(".panel");
+        panels.forEach(panel => {
+            panel.addEventListener("click", () => {
+                panels.forEach(p => p.classList.remove("active"));
+                panel.classList.add("active");
+            });
+        });
+
+        /* ── 3D TILT ON BOX ── */
+        document.querySelectorAll(".box").forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateY = (x / rect.width - 0.5) * 16;
+                const rotateX = -(y / rect.height - 0.5) * 16;
+                card.style.transform =
+                    `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+            });
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "perspective(1000px) rotateX(0) rotateY(0) translateY(0)";
+            });
+        });
+
+        /* ── KEYBOARD GALLERY NAVIGATION ── */
+        document.addEventListener("keydown", (e) => {
+            const active = document.querySelector(".panel.active");
+            const all = [...panels];
+            const idx = all.indexOf(active);
+            if (e.key === "ArrowRight" && idx < all.length - 1) {
+                all.forEach(p => p.classList.remove("active"));
+                all[idx + 1].classList.add("active");
+            }
+            if (e.key === "ArrowLeft" && idx > 0) {
+                all.forEach(p => p.classList.remove("active"));
+                all[idx - 1].classList.add("active");
+            }
+        });
+    </script>
+</body>
+</html>

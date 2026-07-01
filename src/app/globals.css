@@ -1,0 +1,1261 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --font-heading:
+    "Montserrat", "Aptos Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Poppins", "Aptos", "Segoe UI", system-ui, sans-serif;
+
+  /* lasakobjarav Theme Colors */
+  --bg-color: #ffffff;
+  --bg-gradient: radial-gradient(circle at top right, #f4f7fb, #ffffff 60%);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --accent-primary: #02508b;
+  --accent-secondary: #1eb3e5;
+  --accent-red: #e31e24;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(2, 80, 139, 0.1);
+  --glass-shadow: 0 10px 40px -10px rgba(2, 80, 139, 0.15);
+}
+
+/* lasakobjarav App Styles */
+.blueprint-modal-wrapper {
+  transform-style: preserve-3d;
+}
+
+.blueprint-panel {
+  background: var(--accent-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.3),
+    0 20px 50px rgba(0, 0, 0, 0.5);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 20px 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.blueprint-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.2) 1px,
+    transparent 1px
+  );
+  background-size: 10px 100%;
+  opacity: 0.5;
+}
+
+.blueprint-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 12px;
+  background-image: linear-gradient(
+    rgba(255, 255, 255, 0.2) 1px,
+    transparent 1px
+  );
+  background-size: 100% 10px;
+  opacity: 0.5;
+}
+
+.blueprint-title {
+  color: var(--accent-secondary) !important;
+  margin-bottom: 1rem;
+  font-weight: 800;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: none;
+  font-family: "Outfit", sans-serif;
+}
+
+.blueprint-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.blueprint-list li {
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+.blueprint-list li::before {
+  content: "⌀";
+  color: var(--accent-secondary);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 400;
+}
+
+.left-flap-crease,
+.right-flap-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 20;
+}
+
+.left-flap-crease {
+  right: 0;
+}
+.right-flap-crease {
+  left: 0;
+}
+
+.blueprint-title-block {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.glass-card {
+  background: #ffffff;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px -10px rgba(2, 80, 139, 0.1);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.glass-card p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  text-wrap: pretty;
+  letter-spacing: 0.01em;
+}
+
+.course-title {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+  color: var(--accent-primary);
+  font-weight: 800;
+  line-height: 1.3;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+.course-icon {
+  width: 54px;
+  height: 54px;
+  background: rgba(30, 179, 229, 0.1);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 20px -10px rgba(10, 77, 140, 0.2);
+}
+
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  margin-bottom: 1.5rem;
+}
+
+.course-tag {
+  background: var(--accent-primary);
+  color: #ffffff;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgba(2, 80, 139, 0.2);
+}
+
+.card-cta {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.interactive-tile:hover .card-cta {
+  transform: translateX(6px);
+  color: var(--accent-primary);
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 3rem;
+}
+
+@media (max-width: 768px) {
+  .courses-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-heading: var(--font-heading), system-ui, sans-serif;
+
+  --color-titanium-50: #f8fafc;
+  --color-titanium-200: #e2e8f0;
+  --color-titanium-400: #94a3b8;
+  --color-titanium-700: #334155;
+  --color-graphite-900: #0f0f11;
+  --color-graphite-950: #09090b;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-blue: #3b82f6;
+  --color-brand-orange: #f97316;
+  --color-lasak-navy: #00589d;
+  --color-lasak-blue: #2fb6f0;
+  --color-lasak-light: #eff9ff;
+  --color-lasak-steel: #d7ebf7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading), system-ui, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Custom Utilities for Premium Scrollytelling site */
+.blueprint-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.blueprint-grid-fine {
+  background-size: 8px 8px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* Metallic gradient shine */
+.metallic-shine {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #cbd5e1 25%,
+    #475569 50%,
+    #cbd5e1 75%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(15, 15, 17, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom lighting glows */
+.radial-glow-cyan {
+  background: radial-gradient(
+    circle,
+    rgba(6, 182, 212, 0.15) 0%,
+    transparent 70%
+  );
+}
+
+.radial-glow-orange {
+  background: radial-gradient(
+    circle,
+    rgba(249, 115, 22, 0.1) 0%,
+    transparent 70%
+  );
+}
+
+.radial-glow-blue {
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.15) 0%,
+    transparent 70%
+  );
+}
+
+.text-stroke-blueprint {
+  -webkit-text-stroke: 1px rgba(6, 182, 212, 0.2);
+  color: transparent;
+}
+
+.lasak-hero-mask {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.9) 34%,
+      rgba(255, 255, 255, 0.35) 62%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(0deg, rgba(0, 88, 157, 0.26), rgba(47, 182, 240, 0.08));
+}
+
+.engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 88, 157, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 88, 157, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.navy-gradient {
+  background: linear-gradient(135deg, #00589d 0%, #1697d9 62%, #003a69 100%);
+}
+
+.marquee-track {
+  animation: marquee 24s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.recruiters-section {
+  overflow: hidden;
+}
+
+.recruiters-title {
+  margin-bottom: 60px;
+  text-align: center;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #0066cc;
+  background: linear-gradient(
+    90deg,
+    #0047ff 0%,
+    #00d4ff 25%,
+    #ffffff 50%,
+    #00d4ff 75%,
+    #0047ff 100%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    shineText 5s linear infinite,
+    titleFloat 3s ease-in-out infinite;
+}
+
+.recruiters-title::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #0066ff, #00c3ff);
+  animation: pulseLine 2s infinite;
+}
+
+@keyframes shineText {
+  from {
+    background-position: 0%;
+  }
+  to {
+    background-position: 300%;
+  }
+}
+
+@keyframes titleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseLine {
+  0%,
+  100% {
+    width: 120px;
+  }
+  50% {
+    width: 180px;
+  }
+}
+
+.slider-row {
+  width: 100%;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slider::before,
+.slider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 10;
+  width: 120px;
+  height: 100%;
+}
+
+.slider::before {
+  left: 0;
+  background: linear-gradient(to right, white, transparent);
+}
+
+.slider::after {
+  right: 0;
+  background: linear-gradient(to left, white, transparent);
+}
+
+.slide-track {
+  display: flex;
+  gap: 30px;
+  width: max-content;
+}
+
+.slide-track.left {
+  animation: scrollLeft 40s linear infinite;
+}
+
+.slide-track.right {
+  animation: scrollLeft 40s linear infinite reverse;
+}
+
+@keyframes scrollLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.slider-row:hover .slide-track {
+  animation-play-state: paused;
+}
+
+.recruiter-card {
+  display: flex;
+  width: 280px;
+  height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 102, 204, 0.15);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  transition: 0.4s ease;
+}
+
+.recruiter-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  border-color: #00a8ff;
+  box-shadow: 0 20px 50px rgba(0, 168, 255, 0.25);
+}
+
+.recruiter-card-image {
+  width: auto;
+  height: auto;
+  max-width: 180px;
+  max-height: 90px;
+  object-fit: contain;
+}
+
+.recruiter-card h3 {
+  position: relative;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  transition: 0.4s;
+}
+
+@media (max-width: 768px) {
+  .recruiters-title {
+    font-size: 34px;
+  }
+
+  .slider::before,
+  .slider::after {
+    width: 48px;
+  }
+
+  .recruiter-card {
+    width: 220px;
+    height: 180px;
+  }
+
+  .recruiter-card-image {
+    max-width: 140px;
+    max-height: 70px;
+  }
+}
+
+.lasak-tech-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 3.5rem 0 0;
+}
+
+.lasak-tech-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(0, 168, 232, 0.06),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(0, 102, 204, 0.05),
+      transparent 35%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  pointer-events: none;
+}
+
+.lasak-tech-showcase::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 102, 204, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 102, 204, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.lasak-tech-info-section,
+.lasak-gallery-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.lasak-tech-info-section {
+  display: grid;
+  gap: 2rem;
+}
+
+.lasak-tech-box {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  border-radius: 6px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 42, 58, 0.9),
+    rgba(10, 15, 26, 0.85)
+  );
+  padding: 2.25rem 2.125rem 2rem;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.4),
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px rgba(6, 182, 212, 0.05);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease,
+    border-color 0.4s ease;
+  animation:
+    lasakCardEntry 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+    lasakBorderPulse 3s ease-in-out 1s infinite;
+}
+
+.lasak-tech-box:nth-child(2) {
+  animation-delay: 0.25s, 1.25s;
+}
+
+.lasak-tech-box:hover {
+  transform: translateY(-6px);
+  border-color: rgba(6, 182, 212, 0.45);
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(6, 182, 212, 0.12),
+    0 0 1px rgba(6, 182, 212, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.lasak-tech-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.04) 40%,
+    rgba(6, 182, 212, 0.06) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.lasak-tech-corner {
+  position: absolute;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border-style: solid;
+  border-color: #00a8e8;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lasak-tech-corner-tl {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.lasak-tech-corner-tr {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.lasak-tech-corner-bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.lasak-tech-corner-br {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.lasak-tech-box:hover .lasak-tech-corner-tl {
+  transform: translate(-3px, -3px);
+}
+
+.lasak-tech-box:hover .lasak-tech-corner-tr {
+  transform: translate(3px, -3px);
+}
+
+.lasak-tech-box:hover .lasak-tech-corner-bl {
+  transform: translate(-3px, 3px);
+}
+
+.lasak-tech-box:hover .lasak-tech-corner-br {
+  transform: translate(3px, 3px);
+}
+
+.lasak-tech-shimmer {
+  position: absolute;
+  top: -200%;
+  left: -150%;
+  z-index: 1;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: lasakBoxShine 7s linear infinite;
+  pointer-events: none;
+}
+
+.lasak-tech-status,
+.lasak-tech-heading,
+.lasak-tech-points,
+.lasak-gallery-header,
+.lasak-gallery,
+.lasak-gallery-progress {
+  position: relative;
+  z-index: 2;
+}
+
+.lasak-tech-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.lasak-tech-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: lasakPulse 2s ease-in-out infinite;
+}
+
+.lasak-tech-status-text {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(100, 200, 150, 0.8);
+}
+
+.lasak-tech-heading {
+  display: inline-block;
+  margin-bottom: 1.75rem;
+  font-family: "Bebas Neue", var(--font-heading), sans-serif;
+  font-size: 36px;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, #0055bb, #00aaff, #00e5ff, #0055bb);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: lasakGradientMove 5s linear infinite;
+}
+
+.lasak-tech-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #00a8e8, transparent);
+}
+
+.lasak-tech-points {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.lasak-tech-point {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-family: "Rajdhani", var(--font-body), sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #cbd5e1;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lasak-tech-point::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #00a8e8;
+  box-shadow: 0 0 8px #00a8e8;
+}
+
+.lasak-tech-point:hover {
+  transform: translateX(4px);
+  background: rgba(6, 182, 212, 0.08);
+  color: #e2e8f0;
+}
+
+.lasak-tech-tag {
+  margin-left: auto;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(6, 182, 212, 0.6);
+}
+
+.lasak-gallery-wrapper {
+  margin-top: 2.5rem;
+}
+
+.lasak-gallery-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.lasak-gallery-title {
+  font-family: "Bebas Neue", var(--font-heading), sans-serif;
+  font-size: 14px;
+  letter-spacing: 5px;
+  color: rgba(6, 182, 212, 0.7);
+}
+
+.lasak-gallery-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.4), transparent);
+}
+
+.lasak-gallery-count {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 11px;
+  color: rgba(100, 150, 200, 0.5);
+}
+
+.lasak-gallery {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  height: 420px;
+}
+
+.lasak-gallery-panel {
+  position: relative;
+  flex: 0.6;
+  overflow: hidden;
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  border-radius: 6px;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  appearance: none;
+  transition:
+    flex 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.lasak-gallery-panel.active {
+  flex: 2.5;
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+}
+
+.lasak-gallery-panel:not(.active):hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.lasak-gallery-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(5, 12, 25, 0.9) 0%,
+    rgba(5, 12, 25, 0.3) 40%,
+    transparent 70%
+  );
+}
+
+.lasak-gallery-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.08) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.lasak-gallery-panel.active::after {
+  opacity: 1;
+}
+
+.lasak-gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.7) saturate(0.8);
+  transition:
+    transform 0.8s ease,
+    filter 0.5s ease;
+}
+
+.lasak-gallery-panel.active .lasak-gallery-image {
+  filter: brightness(0.85) saturate(1);
+}
+
+.lasak-gallery-panel:hover .lasak-gallery-image {
+  filter: brightness(0.85) saturate(1.1);
+}
+
+.lasak-gallery-corner {
+  position: absolute;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  border-style: solid;
+  border-color: rgba(6, 182, 212, 0.7);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.lasak-gallery-panel.active .lasak-gallery-corner {
+  opacity: 1;
+}
+
+.lasak-gallery-corner-tl {
+  top: 10px;
+  left: 10px;
+  border-width: 2px 0 0 2px;
+}
+
+.lasak-gallery-corner-tr {
+  top: 10px;
+  right: 10px;
+  border-width: 2px 2px 0 0;
+}
+
+.lasak-gallery-corner-bl {
+  bottom: 48px;
+  left: 10px;
+  border-width: 0 0 2px 2px;
+}
+
+.lasak-gallery-corner-br {
+  right: 10px;
+  bottom: 48px;
+  border-width: 0 2px 2px 0;
+}
+
+.lasak-gallery-panel-id,
+.lasak-gallery-badge,
+.lasak-gallery-panel-line,
+.lasak-gallery-panel-title,
+.lasak-gallery-light-sweep {
+  position: absolute;
+  z-index: 4;
+}
+
+.lasak-gallery-panel-id {
+  top: 12px;
+  left: 14px;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(6, 182, 212, 0.8);
+  opacity: 0;
+  transition: opacity 0.4s 0.2s ease;
+}
+
+.lasak-gallery-panel.active .lasak-gallery-panel-id {
+  opacity: 1;
+}
+
+.lasak-gallery-badge {
+  top: 16px;
+  right: 16px;
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  border-radius: 4px;
+  background: rgba(6, 182, 212, 0.12);
+  padding: 4px 10px;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #00a8e8;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.4s 0.35s ease,
+    transform 0.4s 0.35s ease;
+}
+
+.lasak-gallery-panel.active .lasak-gallery-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lasak-gallery-panel-line {
+  bottom: 42px;
+  left: 16px;
+  width: 0;
+  height: 1px;
+  background: #00a8e8;
+  transition: width 0.5s 0.25s ease;
+}
+
+.lasak-gallery-panel.active .lasak-gallery-panel-line {
+  width: calc(100% - 32px);
+}
+
+.lasak-gallery-panel-title {
+  bottom: 16px;
+  left: 16px;
+  font-family: "Bebas Neue", var(--font-heading), sans-serif;
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.5s ease;
+}
+
+.lasak-gallery-panel.active .lasak-gallery-panel-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.lasak-gallery-light-sweep {
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  opacity: 0;
+}
+
+.lasak-gallery-panel.active .lasak-gallery-light-sweep {
+  animation: lasakLightSweep 0.6s ease forwards;
+}
+
+.lasak-gallery-progress {
+  height: 2px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(6, 182, 212, 0.15);
+}
+
+.lasak-gallery-progress-bar {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0066cc, #00a8e8);
+  transition: width 0.4s ease;
+}
+
+@keyframes lasakCardEntry {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(15deg) translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0) translateY(0);
+  }
+}
+
+@keyframes lasakBorderPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 4px 6px rgba(0, 0, 0, 0.4),
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 0 1px rgba(6, 182, 212, 0.05);
+  }
+
+  50% {
+    box-shadow:
+      0 4px 6px rgba(0, 0, 0, 0.4),
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 14px rgba(6, 182, 212, 0.22),
+      0 0 0 1px rgba(6, 182, 212, 0.3);
+  }
+}
+
+@keyframes lasakBoxShine {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+
+  100% {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+
+@keyframes lasakPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px #22c55e;
+  }
+
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 3px #22c55e;
+  }
+}
+
+@keyframes lasakGradientMove {
+  0% {
+    background-position: 0%;
+  }
+
+  100% {
+    background-position: 300%;
+  }
+}
+
+@keyframes lasakLightSweep {
+  from {
+    left: -100%;
+    opacity: 1;
+  }
+
+  to {
+    left: 150%;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .lasak-tech-info-section {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .lasak-tech-box {
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
+
+  .lasak-tech-heading {
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+
+  .lasak-tech-point {
+    font-size: 15px;
+  }
+
+  .lasak-gallery {
+    height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lasak-gallery {
+    gap: 6px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lasak-gallery {
+    gap: 4px;
+    height: 240px;
+  }
+
+  .lasak-gallery-panel-title {
+    font-size: 16px;
+  }
+
+  .lasak-gallery-badge {
+    right: 10px;
+    padding: 4px 8px;
+    letter-spacing: 1px;
+  }
+}

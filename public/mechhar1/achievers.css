@@ -1,0 +1,634 @@
+/* =========================
+   GOOGLE FONT
+========================= */
+ 
+/* =========================
+   GLOBAL
+========================= */
+ 
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Nunito',sans-serif;
+}
+ 
+/* body{
+    background:#ffffff;
+    color:#0f172a;
+    color:white;
+    overflow-x:hidden;
+} */
+ body{
+    background:#ffffff;
+    color:#111827;
+    overflow-x:hidden;
+}
+ 
+/* =========================
+   HERO SECTION
+========================= */
+ 
+.hero{
+    position:relative;
+    min-height:auto;
+    padding:0 5% 60px;
+    overflow:hidden;
+}
+ 
+.hero-content{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    margin-bottom:44px;
+}
+ 
+.hero-title{
+    font-family:'Bebas Neue',sans-serif;
+
+    font-size:5rem;
+
+    font-weight:400;
+
+    letter-spacing:0.08em;
+
+    text-align:center;
+
+    white-space:nowrap;
+
+    margin-bottom:20px;
+
+    background:linear-gradient(
+        90deg,
+        #0f4fb8,
+        #0284c7,
+        #00a8e8,
+        #0f4fb8
+    );
+
+    background-size:400% auto;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    color:#0f4fb8;
+
+    animation:shineText 5s linear infinite;
+
+    cursor:default;
+}
+@keyframes shineText{
+
+    0%{
+        background-position:0% center;
+    }
+
+    100%{
+        background-position:400% center;
+    }
+
+}
+ 
+.hero-title span{
+    display:inline-block;
+    background:linear-gradient(
+        90deg,
+        #0f4fb8,
+        #0284c7,
+        #00a8e8,
+        #0f4fb8
+    );
+    background-size:400% auto;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    color:#0f4fb8;
+    transition:
+        transform .25s ease;
+    will-change: transform;
+}
+/* .hero-title:hover{
+
+    transform:scale(1.03);
+
+    transition:all .4s ease;
+
+    filter:
+        drop-shadow(0 0 10px rgba(37,99,235,.4))
+        drop-shadow(0 0 20px rgba(6,182,212,.3));
+
+} */
+.variable-title{
+
+    background:
+    linear-gradient(
+        90deg,
+        #2563eb,
+        #06b6d4,
+        #2563eb
+    );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:
+    gradientMove 6s linear infinite;
+}
+
+.variable-title span{
+    transition:all 0.25s ease;
+    display:inline-block;
+    will-change: transform;
+}
+ 
+/* During decrypt hover, switch to monospace so all chars = same width */
+.hero-title.decrypting{
+    font-family:'Courier New', monospace !important;
+    font-size:3.8rem;
+    letter-spacing:0.15em;
+    white-space:nowrap;
+}
+ 
+/* Restore Bebas Neue after decrypt finishes */
+.hero-title.decrypt-done{
+    font-family:'Bebas Neue',sans-serif !important;
+    font-size:5rem;
+    letter-spacing:0.12em;
+    transition: font-size 0.3s ease, letter-spacing 0.3s ease;
+}
+ 
+.hero-subtitle{
+    margin-top:20px;
+    font-size:1.15rem;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:500;
+    letter-spacing:0.05em;
+    color:#94a3b8;
+}
+.variable-title span:hover{
+    color:#06b6d4;
+}
+.shape{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:.25;
+    display: none;
+}
+ 
+.shape1{
+    width:300px;
+    height:300px;
+    background:#3b82f6;
+    top:-50px;
+    left:-50px;
+    animation:float1 10s infinite;
+}
+ 
+.shape2{
+    width:250px;
+    height:250px;
+    background:#06b6d4;
+    right:0;
+    top:150px;
+    animation:float2 12s infinite;
+}
+ 
+.shape3{
+    width:220px;
+    height:220px;
+    background:#2563eb;
+    bottom:0;
+    left:20%;
+    animation:float1 14s infinite;
+}
+ 
+.shape4{
+    width:280px;
+    height:280px;
+    background:#0ea5e9;
+    bottom:50px;
+    right:10%;
+    animation:float2 15s infinite;
+}
+.books-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    width:95%;
+    max-width:1500px;
+    margin:auto;
+    position:relative;
+    z-index:10;
+}
+.book-card{
+    perspective:2500px;
+    height:430px;
+}
+ 
+.book{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:1s;
+    animation:floatingBook 6s ease-in-out infinite;
+}
+ 
+.book-cover{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    border-radius:20px;
+ 
+    transform-origin:left center;
+ 
+    transition:1s cubic-bezier(.22,1,.36,1);
+ 
+    z-index:5;
+ 
+    border:1px solid rgba(255,255,255,.15);
+ 
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.5);
+}
+ 
+.book-cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+ 
+.cover-title{
+    position:absolute;
+    bottom:20px;
+    left:0;
+    width:100%;
+
+    text-align:center;
+
+    color:#ffffff;
+
+    font-size:1.15rem;
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    text-shadow:
+        0 0 5px rgba(0,0,0,0.9),
+        0 0 10px rgba(0,0,0,0.8),
+        2px 2px 4px rgba(0,0,0,0.8);
+
+    background:none;
+}
+.book-page{
+    position:absolute;
+    inset:0;
+ 
+    border-radius:20px;
+ 
+    background:
+    rgba(255,255,255,.95);
+ 
+    color:#0f172a;
+ 
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+ 
+    text-align:center;
+ 
+    padding:25px;
+ 
+    box-shadow:
+    inset 0 0 25px rgba(0,0,0,.08);
+}
+ 
+.book-page h2{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.55rem;
+    font-weight:400;
+    letter-spacing:0.1em;
+    color:#0f172a;
+ 
+    min-height:60px;
+ 
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1.2;
+    margin-bottom:12px;
+}
+ 
+.book-page p{
+    margin:5px 0;
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.92rem;
+    font-weight:500;
+    letter-spacing:0.03em;
+    color:#475569;
+}
+ 
+/* Bold company name — second <p> inside book-page */
+.book-page p:nth-of-type(2){
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.92rem;
+    font-weight:700;
+    color:#1e3a5f;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+}
+ 
+.salary{
+    margin-top:15px;
+ 
+    background:
+    linear-gradient(
+    135deg,
+    #2563eb,
+    #38bdf8);
+ 
+    color:white;
+ 
+    padding:10px 20px;
+ 
+    border-radius:999px;
+ 
+    font-family:'Orbitron',sans-serif;
+    font-size:0.82rem;
+    font-weight:700;
+    letter-spacing:0.05em;
+}
+ 
+.inside-logo{
+    width:90px;
+    margin-top:12px;
+}
+.book-cover{
+    transition:1.8s cubic-bezier(.19,1,.22,1);
+}
+ 
+.book-card:hover .book-cover{
+    transform:rotateY(-160deg);
+    transition-delay:0.15s;
+}
+ 
+.book-card:hover .book{
+    transform:
+    rotateY(10deg)
+    rotateX(5deg)
+    translateY(-15px);
+}
+.placement-highlight{
+ 
+    margin-top:100px;
+ 
+    overflow:hidden;
+ 
+    width:100%;
+ 
+    border-top:
+    1px solid rgba(255,255,255,.1);
+ 
+    border-bottom:
+    1px solid rgba(255,255,255,.1);
+ 
+    background:
+    rgba(255,255,255,.03);
+ 
+    backdrop-filter:
+    blur(10px);
+}
+ 
+.marquee-wrapper{
+    width:100%;
+    overflow:hidden;
+    padding:20px 0;
+}
+
+.marquee-track{
+    display:flex;
+    flex-wrap:nowrap;
+    width:max-content;
+    animation:marquee 30s linear infinite;
+}
+
+.marquee-group{
+    display:flex;
+    align-items:center;
+    gap:80px;
+
+    white-space:nowrap;
+
+    padding-right:80px;
+}
+
+.marquee-group span{
+    color:#2563eb;
+
+    font-size:2rem;
+
+    font-weight:900;
+
+    letter-spacing:1px;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-33.333%);
+    }
+}
+@keyframes scrollTicker{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(-50%);
+    }
+
+}
+
+.marquee-content{
+    color:#2563eb;
+    font-size:2rem;
+    font-weight:900;
+    letter-spacing:2px;
+
+    display:flex;
+    gap:60px;
+
+    white-space:nowrap;
+    width:max-content;
+
+    animation:marquee 20s linear infinite;
+}
+
+
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:300%;
+    }
+
+}
+@keyframes floatingBook{
+ 
+    0%,100%{
+        transform:translateY(0);
+    }
+ 
+    50%{
+        transform:translateY(-12px);
+    }
+}
+ 
+ 
+@keyframes float1{
+ 
+    0%,100%{
+        transform:translateY(0);
+    }
+ 
+    50%{
+        transform:translateY(-40px);
+    }
+}
+ 
+@keyframes float2{
+ 
+    0%,100%{
+        transform:translateY(0);
+    }
+ 
+    50%{
+        transform:translateY(40px);
+    }
+}
+@media(max-width:1200px){
+ 
+    .books-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+ 
+}
+ 
+@media(max-width:900px){
+ 
+    .books-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+ 
+    .hero-title{
+        font-size:3.5rem;
+    }
+ 
+}
+ 
+@media(max-width:600px){
+ 
+    .books-grid{
+        grid-template-columns:1fr;
+    }
+ 
+    .hero-title{
+        font-size:2.8rem;
+    }
+ 
+}
+.hidden-card{
+    opacity:0;
+    transform:translateY(80px);
+    transition:1s;
+}
+ 
+.show-card{
+    opacity:1;
+    transform:translateY(0);
+}
+ 
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:rgba(255,255,255,.4);
+ 
+    animation:
+    particleFloat linear infinite;
+    display: none;
+}
+ 
+@keyframes particleFloat{
+ 
+    from{
+        transform:
+        translateY(100vh);
+        opacity:0;
+    }
+ 
+    20%{
+        opacity:1;
+    }
+ 
+    to{
+        transform:
+        translateY(-100px);
+        opacity:0;
+    }
+}
+.book-cover{
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.cover-title{
+    max-width:90%;
+    padding:8px 16px;
+    text-align:center;
+}
+.book-card:hover .cover-title{
+    opacity:0;
+}
+ 
+.cover-title{
+    transition:0.4s ease;
+}
+ 
+.open-book .book-cover{
+    transform:rotateY(-130deg);
+}
+ 
+/* =========================
+   SHIMMER BADGE ON CARD
+========================= */
+.book-page::before{
+    content:'';
+    position:absolute;
+    top:0; left:-75%;
+    width:50%; height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(59,130,246,0.08) 50%,
+        transparent 70%
+    );
+    transform:skewX(-20deg);
+    transition:0s;
+    pointer-events:none;
+}
+.book-card:hover .book-page::before{
+    left:140%;
+    transition:0.7s ease 0.3s;
+}
