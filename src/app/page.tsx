@@ -513,12 +513,27 @@ export default function Home() {
   const videoScale = useTransform(scrollY, [0, 700], [1.28, 1.42]);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Set video speed on load - keep playing the entire time
+  // Set video speed on load and control playback based on intro screen state
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 0.65; // Even slower for longer duration
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.playbackRate = 0.85; // Slightly faster speed
+
+    if (showIntro) {
+      video.pause();
+      if (video.readyState >= 1) {
+        video.currentTime = 0;
+      }
+    } else {
+      if (video.readyState >= 1) {
+        video.currentTime = 0;
+      }
+      video.play().catch((err) => {
+        console.log("Background video play error:", err);
+      });
     }
-  }, []);
+  }, [showIntro]);
 
   useEffect(() => {
     const sections = navItems
@@ -664,7 +679,6 @@ export default function Home() {
               style={{ scale: videoScale }}
               className="absolute inset-0 h-full w-full object-cover"
               src="/videos/gear.mp4"
-              autoPlay
               muted
               playsInline
               preload="auto"
@@ -779,15 +793,17 @@ export default function Home() {
             <iframe
               title="Why Choose LASAK EDU"
               src="/whychoosejack/index.html"
-              className="block min-h-[1200px] w-full border-0"
+              className="block min-h-[1600px] md:min-h-[1200px] w-full border-0"
               scrolling="no"
               loading="lazy"
               onLoad={(event) => {
                 const iframe = event.currentTarget;
                 const updateHeight = () => {
                   try {
-                    const body = iframe.contentWindow?.document.body;
-                    const html = iframe.contentWindow?.document.documentElement;
+                    const doc = iframe.contentWindow?.document;
+                    if (!doc) return;
+                    const body = doc.body;
+                    const html = doc.documentElement;
                     const height = Math.max(
                       body?.scrollHeight || 0,
                       body?.offsetHeight || 0,
@@ -803,6 +819,19 @@ export default function Home() {
                   }
                 };
                 updateHeight();
+
+                try {
+                  const doc = iframe.contentWindow?.document;
+                  if (doc && typeof ResizeObserver !== "undefined") {
+                    const observer = new ResizeObserver(() => {
+                      updateHeight();
+                    });
+                    observer.observe(doc.body);
+                  }
+                } catch (e) {
+                  console.error("ResizeObserver initialization failed:", e);
+                }
+
                 setTimeout(updateHeight, 500);
                 setTimeout(updateHeight, 1500);
                 setTimeout(updateHeight, 3000);
@@ -959,7 +988,7 @@ export default function Home() {
                         </a>
                         <span>/</span>
                         <a
-                          href="https://www.instagram.com/lasak_technologies_pvt_ltd/"
+                          href="https://www.instagram.com/lasak_edu/?next=%2F&hl=en"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="hover:text-lasak-navy hover:underline transition-colors font-medium"
@@ -968,12 +997,21 @@ export default function Home() {
                         </a>
                         <span>/</span>
                         <a
-                          href="https://www.facebook.com/people/LASAK-Technologies/61562546965500/#"
+                          href="https://www.facebook.com/lasaktechnoinstitute"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="hover:text-lasak-navy hover:underline transition-colors font-medium"
                         >
                           Facebook
+                        </a>
+                        <span>/</span>
+                        <a
+                          href="https://www.youtube.com/@lasakedu"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-lasak-navy hover:underline transition-colors font-medium"
+                        >
+                          YouTube
                         </a>
                       </span>
                     }

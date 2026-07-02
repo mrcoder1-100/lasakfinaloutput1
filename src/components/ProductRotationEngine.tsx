@@ -128,6 +128,9 @@ export default function ProductRotationEngine({
         videoElement.currentTime = 0;
       }
     } else {
+      if (videoElement.readyState >= 1) {
+        videoElement.currentTime = 0;
+      }
       videoElement.play().catch((err) => {
         console.log("Video play error, retrying...", err);
       });
